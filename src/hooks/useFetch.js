@@ -13,9 +13,12 @@ function useFetch(url) {
     setData(response.data);
    }
     catch (err) {
-      setError(err.message);
-      
-    }
+    if (err.response?.status === 404) {
+    setError("The requested API endpoint was not found. Please check the URL.");
+  } else {
+    setError(err.message);
+  }
+}
     finally {
       setLoading(false);
     }

@@ -3,6 +3,7 @@ import "./App.css";
 
 function App() {
 const { data, loading, error } = useFetch("https://jsonplaceholder.typicode.com/users");
+const displayValue = (value) => value ?? "N/A";
 if (loading) {
   if (loading) {
   return (
@@ -20,6 +21,7 @@ if (error) {
 if (data.length === 0) {
   return <p className="empty">No users found.</p>;
 }
+
 return (
      <div className="app">
          <div className="dashboard">
@@ -31,15 +33,17 @@ return (
         <th>Username</th>
         <th>Email</th>
         <th>Phone</th>
+        <th>gender1</th>
       </tr>
     </thead>
     <tbody>
   {data.map((user) => (
-    <tr key={user.id}>
-      <td>{user.id}</td>
-      <td>{user.username}</td>
-      <td>{user.email}</td>
-      <td>{user.phone}</td>
+    <tr key={displayValue(user.id)}>
+      <td>{displayValue(user.id)}</td>
+      <td>{displayValue(user.username)}</td>
+      <td>{displayValue(user.email)}</td>
+      <td>{displayValue(user.phone)}</td>
+      <td>{displayValue(user.gender1)}</td>
     </tr>
   ))}
 </tbody>
