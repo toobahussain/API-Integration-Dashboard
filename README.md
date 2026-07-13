@@ -1,70 +1,109 @@
-# Getting Started with Create React App
+# React User Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple and responsive React dashboard that fetches user data from a public REST API and displays it in a clean table. The project demonstrates API integration, custom hooks, loading/error handling, and separation of concerns.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+* Fetches data from a public REST API using **Axios**
+* Displays users in a responsive table
+* Shows a loading spinner while fetching data
+* Displays user-friendly error messages
+* Handles empty data gracefully
+* Uses a reusable custom hook (`useFetch`)
+* Keeps API logic separate from UI components
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* React
+* Axios
+* CSS
+* JSONPlaceholder API
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📂 Project Structure
 
-### `npm test`
+```text
+src/
+│── hooks/
+│   └── useFetch.js
+│── App.jsx
+│── App.css
+│── main.jsx
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📖 How It Works
 
-### `npm run build`
+1. The `App` component calls the `useFetch` custom hook.
+2. The hook sends a GET request using Axios.
+3. While the request is in progress, a loading spinner is displayed.
+4. If the request succeeds, the fetched data is stored in state and displayed in a table.
+5. If the request fails, a user-friendly error message is shown.
+6. If no data is returned, an empty state message is displayed.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📊 Displayed Information
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* User ID
+* Username
+* Email
+* Phone Number
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ▶️ Getting Started
 
-### `npm run eject`
+### Clone the repository
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git clone https://github.com/YOUR_USERNAME/react-user-dashboard.git
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Navigate to the project
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+cd react-user-dashboard
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Install dependencies
 
-## Learn More
+```bash
+npm install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Start the development server
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run dev
+```
 
-### Code Splitting
+## 🌐 API Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+JSONPlaceholder
 
-### Analyzing the Bundle Size
+https://jsonplaceholder.typicode.com/users
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📌 Key React Concepts
 
-### Making a Progressive Web App
+* Functional Components
+* Custom Hooks
+* useState
+* useEffect
+* Async/Await
+* Axios
+* Conditional Rendering
+* List Rendering using `map()`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🎯 Learning Outcomes
 
-### Advanced Configuration
+This project demonstrates:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Fetching data from REST APIs
+* Creating reusable custom hooks
+* Separating business logic from UI
+* Handling loading, error, and empty states
+* Building clean and maintainable React applications
 
-### Deployment
+## 📸 Preview
+![Users Dashboard](screenshots/preview.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 👩‍💻 Author
 
-### `npm run build` fails to minify
+**Tooba Hussain**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GitHub: https://github.com/toobahussain
